@@ -16,6 +16,14 @@ const routes: RouteRecordRaw[] = [
         },
       },
       {
+        path: "profile",
+        name: "profile",
+        component: () => import("../pages/ProfilePage.vue"),
+        meta: {
+          titleKey: "nav.profile",
+        },
+      },
+      {
         path: "settings",
         name: "settings",
         component: () => import("../pages/SettingsPage.vue"),

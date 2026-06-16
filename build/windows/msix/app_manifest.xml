@@ -8,15 +8,15 @@
   IgnorableNamespaces="uap3">
   
   <Identity 
-    Name="com.example.wailsv3vuepractice"
-    Publisher="CN=My Company"
+    Name="com.example.wailsvuestarter"
+    Publisher="CN=Starter"
     Version="0.1.0.0" 
     ProcessorArchitecture="x64" />
   
   <Properties>
-    <DisplayName>My Product</DisplayName>
-    <PublisherDisplayName>My Company</PublisherDisplayName>
-    <Description>A wails-v3-vue-practice application</Description>
+    <DisplayName>Wails Vue Starter</DisplayName>
+    <PublisherDisplayName>Starter</PublisherDisplayName>
+    <Description>A Wails v3 starter application</Description>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   
@@ -29,10 +29,10 @@
   </Resources>
   
   <Applications>
-    <Application Id="com.example.wailsv3vuepractice" Executable="wails-v3-vue-practice.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="com.example.wailsvuestarter" Executable="wails-vue-starter.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="My Product"
-        Description="A wails-v3-vue-practice application"
+        DisplayName="Wails Vue Starter"
+        Description="A Wails v3 starter application"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
@@ -41,7 +41,7 @@
       </uap:VisualElements>
       
       <Extensions>
-        <desktop:Extension Category="windows.fullTrustProcess" Executable="wails-v3-vue-practice.exe" />
+        <desktop:Extension Category="windows.fullTrustProcess" Executable="wails-vue-starter.exe" />
         
         
       </Extensions>

@@ -2,8 +2,8 @@
 set -e
 
 # Build configuration
-APP_NAME="wails-v3-vue-practice.exe"
-BUNDLE_ID="com.example.wailsv3vuepractice"
+APP_NAME="wails-vue-starter.exe"
+BUNDLE_ID="com.example.wailsvuestarter"
 VERSION="0.1.0"
 BUILD_NUMBER="0.1.0"
 BUILD_DIR="build/ios"

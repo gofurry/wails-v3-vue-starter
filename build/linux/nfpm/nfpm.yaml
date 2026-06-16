@@ -3,26 +3,26 @@
 #
 # The lines below are called `modelines`. See `:help modeline`
 
-name: "wails-v3-vue-practice.exe"
+name: "wails-vue-starter"
 arch: ${GOARCH}
 platform: "linux"
 version: "0.1.0"
 section: "default"
 priority: "extra"
 maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>
-description: "A wails-v3-vue-practice application"
-vendor: "My Company"
+description: "A Wails v3 starter application"
+vendor: "Starter"
 homepage: "https://wails.io"
 license: "MIT"
 release: "1"
 
 contents:
-  - src: "./bin/wails-v3-vue-practice.exe"
-    dst: "/usr/local/bin/wails-v3-vue-practice.exe"
+  - src: "./bin/wails-vue-starter"
+    dst: "/usr/local/bin/wails-vue-starter"
   - src: "./build/appicon.png"
-    dst: "/usr/share/icons/hicolor/128x128/apps/wails-v3-vue-practice.exe.png"
-  - src: "./build/linux/wails-v3-vue-practice.exe.desktop"
-    dst: "/usr/share/applications/wails-v3-vue-practice.exe.desktop"
+    dst: "/usr/share/icons/hicolor/128x128/apps/wails-vue-starter.png"
+  - src: "./build/linux/wails-vue-starter.desktop"
+    dst: "/usr/share/applications/wails-vue-starter.desktop"
 
 # Default dependencies for the GTK4 + WebKitGTK 6.0 stack (Ubuntu 24.04+ / Debian 13+)
 depends:

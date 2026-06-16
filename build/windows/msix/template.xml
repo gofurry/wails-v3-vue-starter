@@ -8,27 +8,27 @@
         AllowPromptForPassword="false">
     </Settings>
     <Installer
-        Path="wails-v3-vue-practice.exe"
+        Path="wails-vue-starter.exe"
         Arguments=""
-        InstallLocation="C:\Program Files\My Company\My Product">
+        InstallLocation="C:\Program Files\Starter\Wails Vue Starter">
     </Installer>
     <PackageInformation
-        PackageName="My Product"
-        PackageDisplayName="My Product"
-        PublisherName="CN=My Company"
-        PublisherDisplayName="My Company"
+        PackageName="Wails Vue Starter"
+        PackageDisplayName="Wails Vue Starter"
+        PublisherName="CN=Starter"
+        PublisherDisplayName="Starter"
         Version="0.1.0.0"
-        PackageDescription="A wails-v3-vue-practice application">
+        PackageDescription="A Wails v3 starter application">
         <Capabilities>
             <Capability Name="runFullTrust" />
             
         </Capabilities>
         <Applications>
             <Application
-                Id="com.example.wailsv3vuepractice"
-                Description="A wails-v3-vue-practice application"
-                DisplayName="My Product"
-                ExecutableName="wails-v3-vue-practice.exe"
+                Id="com.example.wailsvuestarter"
+                Description="A Wails v3 starter application"
+                DisplayName="Wails Vue Starter"
+                ExecutableName="wails-vue-starter.exe"
                 EntryPoint="Windows.FullTrustApplication">
                 
             </Application>
@@ -41,13 +41,13 @@
         </Dependencies>
         <Properties>
             <Framework>false</Framework>
-            <DisplayName>My Product</DisplayName>
-            <PublisherDisplayName>My Company</PublisherDisplayName>
-            <Description>A wails-v3-vue-practice application</Description>
+            <DisplayName>Wails Vue Starter</DisplayName>
+            <PublisherDisplayName>Starter</PublisherDisplayName>
+            <Description>A Wails v3 starter application</Description>
             <Logo>Assets\AppIcon.png</Logo>
         </Properties>
     </PackageInformation>
-    <SaveLocation PackagePath="wails-v3-vue-practice.msix" />
+    <SaveLocation PackagePath="wails-vue-starter.msix" />
     <PackageIntegrity>
         <CertificatePath></CertificatePath>
     </PackageIntegrity>

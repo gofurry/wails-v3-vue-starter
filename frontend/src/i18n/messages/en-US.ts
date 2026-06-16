@@ -1,10 +1,11 @@
 export default {
   app: {
-    name: "Wails v3 Lab",
+    name: "Wails Vue Starter",
     subtitle: "Vue 3, TypeScript, Pinia, i18n, axios, and LESS are ready.",
   },
   nav: {
-    home: "Workspace",
+    home: "Home",
+    profile: "Profile",
     settings: "Settings",
   },
   actions: {
@@ -13,8 +14,8 @@ export default {
     toggleTheme: "Toggle theme",
   },
   home: {
-    title: "Frontend Skeleton",
-    description: "A clean working surface for future desktop application features.",
+    title: "Application Start",
+    description: "A clean entry point for common desktop application capabilities.",
     environment: "Environment",
     route: "Current Route",
     theme: "Theme",
@@ -23,7 +24,7 @@ export default {
     tokenReady: "Saved",
     tokenEmpty: "Empty",
     httpLayer: "HTTP Layer",
-    httpDescription: "The axios instance is ready for feature API modules under services.",
+    httpDescription: "The axios instance and request wrapper are ready for feature API modules under services.",
     storageLayer: "Storage Layer",
     storageDescription: "The default driver uses localStorage and can later be swapped for a Wails native bridge.",
   },
@@ -33,7 +34,7 @@ export default {
     appearance: "Appearance",
     language: "Language",
     authToken: "Local Token",
-    tokenPlaceholder: "Enter lab token",
+    tokenPlaceholder: "Enter token",
     tokenHelp: "The token syncs from Pinia into the storage driver.",
   },
   theme: {

@@ -1,10 +1,11 @@
 export default {
   app: {
-    name: "Wails v3 预研台",
+    name: "Wails Vue Starter",
     subtitle: "Vue 3、TypeScript、Pinia、i18n、axios 与 LESS 已就位。",
   },
   nav: {
-    home: "工作台",
+    home: "主页",
+    profile: "个人资料",
     settings: "设置",
   },
   actions: {
@@ -13,8 +14,8 @@ export default {
     toggleTheme: "切换主题",
   },
   home: {
-    title: "前端骨架",
-    description: "这里是后续业务功能进入桌面应用前的基础工作面。",
+    title: "应用起始页",
+    description: "这里提供桌面应用常用能力的基础入口。",
     environment: "运行环境",
     route: "当前路由",
     theme: "主题",
@@ -23,7 +24,7 @@ export default {
     tokenReady: "已写入",
     tokenEmpty: "未写入",
     httpLayer: "请求层",
-    httpDescription: "axios 实例已创建，后续可在 services 目录扩展业务 API。",
+    httpDescription: "axios 实例和 request 封装已创建，业务 API 可继续放在 services 目录。",
     storageLayer: "存储层",
     storageDescription: "当前默认使用 localStorage driver，后续可替换为 Wails 原生存储桥。",
   },
@@ -33,7 +34,7 @@ export default {
     appearance: "外观",
     language: "语言",
     authToken: "本地 Token",
-    tokenPlaceholder: "输入预研 token",
+    tokenPlaceholder: "输入 token",
     tokenHelp: "Token 会通过 Pinia 同步到 storage driver。",
   },
   theme: {

@@ -1,13 +1,13 @@
 [Desktop Entry]
 Version=1.0
-Name=My Product
-Comment=A wails-v3-vue-practice application
+Name=Wails Vue Starter
+Comment=A Wails v3 starter application
 # The Exec line includes %u to pass the URL to the application
-Exec=/usr/local/bin/wails-v3-vue-practice.exe %u
+Exec=/usr/local/bin/wails-vue-starter %u
 Terminal=false
 Type=Application
-Icon=wails-v3-vue-practice.exe
+Icon=wails-vue-starter
 Categories=Utility;
-StartupWMClass=wails-v3-vue-practice.exe
+StartupWMClass=wails-vue-starter
 
  

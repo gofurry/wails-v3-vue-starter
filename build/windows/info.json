@@ -5,11 +5,11 @@
 	"info": {
 		"0000": {
 			"ProductVersion": "0.1.0",
-			"CompanyName": "My Company",
-			"FileDescription": "A wails-v3-vue-practice application",
-			"LegalCopyright": "© 2026, My Company",
-			"ProductName": "My Product",
-			"Comments": "This is a comment"
+			"CompanyName": "Starter",
+			"FileDescription": "A Wails v3 starter application",
+			"LegalCopyright": "(c) 2026, Starter",
+			"ProductName": "Wails Vue Starter",
+			"Comments": "Wails Vue Starter"
 		}
 	}
 }
