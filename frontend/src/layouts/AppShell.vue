@@ -79,7 +79,7 @@ function toggleLocale(locale: LocaleCode) {
       <RouterView />
       <footer class="app-shell__footer">
         <span>Wails Vue Starter</span>
-        <span>2026</span>
+        <span>MIT License.</span>
       </footer>
     </main>
   </div>
