@@ -1,0 +1,657 @@
+* {
+  box-sizing: border-box;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html {
+  min-width: 320px;
+  height: 100%;
+  overflow: hidden;
+  scrollbar-width: none;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-shell {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--color-accent), transparent 88%) 0%, transparent 44%),
+    linear-gradient(180deg, var(--color-bg-soft) 0%, var(--color-bg) 62%);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.app-shell::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 72%, transparent);
+  opacity: 0.28;
+}
+
+.app-shell__header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  border-color: var(--color-border);
+  background: color-mix(in srgb, var(--color-surface), transparent 8%);
+  backdrop-filter: blur(14px);
+}
+
+.app-shell__header {
+  min-height: var(--header-height);
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 16, 28, 0.58);
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+  user-select: none;
+  --wails-draggable: drag;
+}
+
+:root[data-theme="dark"] .app-shell__header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(5, 7, 13, 0.64);
+  box-shadow: none;
+}
+
+.app-shell__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.app-shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.window-controls {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  --wails-draggable: no-drag;
+}
+
+.window-control {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0.92;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.window-control:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.window-control--close {
+  background: #ff5f57;
+}
+
+.window-control--minimise {
+  background: #ffbd2e;
+}
+
+.window-control--maximise {
+  background: #28c840;
+}
+
+.app-shell__brand span {
+  overflow: hidden;
+  max-width: 180px;
+  white-space: nowrap;
+  transition:
+    max-width 360ms ease,
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+.app-shell__logo {
+  width: 36px;
+  height: 28px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(98%) sepia(4%) saturate(734%) hue-rotate(180deg) brightness(102%) contrast(97%);
+}
+
+.app-shell__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease;
+}
+
+.app-shell__nav a {
+  min-width: 88px;
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 8px;
+  color: #f8fafc;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  box-shadow: none;
+  transition:
+    background-color 420ms ease,
+    border-color 420ms ease,
+    color 420ms ease;
+}
+
+.app-shell__nav a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-shell__nav a.router-link-exact-active {
+  color: #ffffff;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.app-shell__tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 190px;
+}
+
+.app-shell__header a,
+.app-shell__header button {
+  --wails-draggable: no-drag;
+}
+
+.tool-icon-button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: #f8fafc;
+  background: transparent;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.tool-icon-button:hover {
+  opacity: 0.78;
+  transform: translateY(-1px);
+}
+
+.tool-icon-button img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(98%) sepia(4%) saturate(734%) hue-rotate(180deg) brightness(102%) contrast(97%);
+}
+
+.tool-icon-button--settings img {
+  transform-origin: center;
+  animation: spin-slow 18s linear infinite;
+}
+
+.app-shell__mobile-tabs {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px) scale(0.96);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+  backdrop-filter: blur(10px) saturate(1.04);
+}
+
+:root[data-theme="dark"] .app-shell__mobile-tabs {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.app-shell__mobile-tabs a {
+  display: grid;
+  width: 32px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition:
+    background-color 420ms ease,
+    border-color 420ms ease;
+}
+
+.app-shell__mobile-tabs a:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-shell__mobile-tabs a.router-link-exact-active {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.app-shell__mobile-tabs img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(98%) sepia(4%) saturate(734%) hue-rotate(180deg) brightness(102%) contrast(97%);
+}
+
+.app-shell__main {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 0 28px;
+  place-items: stretch;
+  overscroll-behavior: contain;
+}
+
+.app-shell__main::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.page-canvas {
+  min-height: 145vh;
+  padding: 72px 0 120px;
+}
+
+.page-canvas--home,
+.page-canvas--profile,
+.page-canvas--settings {
+  display: grid;
+  place-items: center;
+}
+
+.page-canvas--settings {
+  margin: 0 -28px;
+  padding-inline: 28px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(156, 117, 75, 0.18) 0%, transparent 36%),
+    linear-gradient(180deg, #e7d8c3 0%, #ddc8ad 100%);
+}
+
+.page-canvas--settings::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(rgba(103, 76, 48, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 76, 48, 0.14) 1px, transparent 1px);
+  background-size:
+    42px 42px,
+    42px 42px;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+:root[data-theme="dark"] .page-canvas--settings {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-accent), transparent 90%), transparent 42%),
+    linear-gradient(180deg, var(--color-bg-soft) 0%, var(--color-bg) 100%);
+}
+
+:root[data-theme="dark"] .page-canvas--settings::before {
+  background:
+    linear-gradient(rgba(132, 239, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(132, 239, 255, 0.08) 1px, transparent 1px);
+  background-size:
+    42px 42px,
+    42px 42px;
+}
+
+.page-canvas--home,
+.page-canvas--profile {
+  position: relative;
+  margin: 0 -28px;
+  padding-inline: 28px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(2, 6, 23, 0.18), rgba(2, 6, 23, 0.42)),
+    url("../assets/images/forest.jpg") center / cover no-repeat;
+}
+
+.page-canvas--home::before,
+.page-canvas--profile::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(2, 6, 23, 0.42), transparent 44%, rgba(2, 6, 23, 0.26)),
+    linear-gradient(180deg, rgba(2, 6, 23, 0.34), transparent 30%, rgba(2, 6, 23, 0.5));
+}
+
+.draggable-glass-pane {
+  position: relative;
+  z-index: 1;
+  width: clamp(180px, 28vw, 300px);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: none;
+  cursor: grab;
+  opacity: 0.88;
+  touch-action: none;
+  user-select: none;
+  backdrop-filter: blur(10px) saturate(1.04);
+  transition: opacity 180ms ease;
+}
+
+:root[data-theme="dark"] .draggable-glass-pane {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.draggable-glass-pane--dragging {
+  cursor: grabbing;
+  opacity: 0.72;
+  transition: none;
+}
+
+.floating-tool-dock {
+  position: fixed;
+  top: 50%;
+  right: 22px;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(-50%);
+  --wails-draggable: no-drag;
+}
+
+.floating-tool-dock__toggle {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 0.88;
+  overflow: hidden;
+  backdrop-filter: blur(10px) saturate(1.04);
+  transition:
+    background-color 260ms ease,
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+:root[data-theme="dark"] .floating-tool-dock__toggle {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.floating-tool-dock__toggle:hover {
+  opacity: 1;
+}
+
+.floating-tool-dock__icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(98%) sepia(4%) saturate(734%) hue-rotate(180deg) brightness(102%) contrast(97%);
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease;
+}
+
+:root[data-theme="dark"] .floating-tool-dock__icon {
+  filter: none;
+}
+
+.floating-tool-dock__icon--expand {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.floating-tool-dock__icon--collapse {
+  opacity: 0;
+  transform: scale(0.68) rotate(-90deg);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__icon--expand {
+  opacity: 0;
+  transform: scale(0.68) rotate(90deg);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__icon--collapse {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.floating-tool-dock__items {
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.floating-tool-dock__item {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateX(16px) scale(0.88);
+  backdrop-filter: blur(10px) saturate(1.04);
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+:root[data-theme="dark"] .floating-tool-dock__item {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__items {
+  pointer-events: auto;
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item {
+  opacity: 0.88;
+  transform: translateX(0) scale(1);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item:nth-child(1) {
+  transition-delay: 20ms;
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item:nth-child(3) {
+  transition-delay: 100ms;
+}
+
+.app-shell__footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--footer-height);
+  margin: calc(-1 * var(--footer-height)) -28px 0;
+  padding: 0 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 16, 28, 0.58);
+  color: #f8fafc;
+  font-size: 12px;
+  box-shadow: none;
+  backdrop-filter: blur(16px);
+}
+
+:root[data-theme="dark"] .app-shell__footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  background: rgba(5, 7, 13, 0.64);
+  box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  .app-shell__header {
+    flex-wrap: nowrap;
+    gap: 14px;
+    min-height: var(--header-height);
+    padding: 0 18px;
+  }
+
+  .app-shell__left {
+    gap: 14px;
+  }
+
+  .app-shell__brand {
+    flex: 0 0 auto;
+    gap: 0;
+  }
+
+  .app-shell__brand span {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  .app-shell__nav {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-12px) scale(0.96);
+  }
+
+  .app-shell__nav a {
+    min-width: 88px;
+  }
+
+  .app-shell__tools {
+    gap: 14px;
+    min-width: 0;
+    margin-left: auto;
+  }
+
+  .app-shell__tools .tool-icon-button--settings {
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    overflow: hidden;
+  }
+
+  .app-shell__mobile-tabs {
+    opacity: 0.88;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .app-shell__main {
+    padding: 0 18px;
+  }
+
+  .page-canvas {
+    min-height: 170vh;
+    padding: 64px 0 130px;
+  }
+
+  .page-canvas--home,
+  .page-canvas--profile,
+  .page-canvas--settings {
+    margin: 0 -18px;
+    padding-inline: 18px;
+  }
+
+  .app-shell__footer {
+    display: none;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
