@@ -89,18 +89,27 @@ a {
 .app-shell__header {
   min-height: var(--header-height);
   justify-content: space-between;
-  gap: 28px;
+  gap: 18px;
   padding: 0 26px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(10, 16, 28, 0.58);
   box-shadow: none;
   backdrop-filter: blur(16px);
+  user-select: none;
+  --wails-draggable: drag;
 }
 
 :root[data-theme="dark"] .app-shell__header {
   border-bottom-color: rgba(255, 255, 255, 0.08);
   background: rgba(5, 7, 13, 0.64);
   box-shadow: none;
+}
+
+.app-shell__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
 }
 
 .app-shell__brand {
@@ -111,6 +120,43 @@ a {
   color: #f8fafc;
   font-size: 14px;
   font-weight: 750;
+}
+
+.window-controls {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  --wails-draggable: no-drag;
+}
+
+.window-control {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0.92;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.window-control:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.window-control--close {
+  background: #ff5f57;
+}
+
+.window-control--minimise {
+  background: #ffbd2e;
+}
+
+.window-control--maximise {
+  background: #28c840;
 }
 
 .app-shell__brand span {
@@ -131,13 +177,10 @@ a {
 }
 
 .app-shell__nav {
-  position: absolute;
-  left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  transform: translateX(-50%);
   transition:
     opacity 320ms ease,
     transform 320ms ease;
@@ -179,45 +222,9 @@ a {
   min-width: 190px;
 }
 
-.locale-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.locale-dot {
-  width: 11px;
-  height: 11px;
-  padding: 0;
-  border-radius: 50%;
-  background: var(--color-text-muted);
-  opacity: 0.58;
-  transition:
-    box-shadow 160ms ease,
-    opacity 160ms ease,
-    transform 160ms ease;
-}
-
-.locale-dot:hover,
-.locale-dot[aria-pressed="true"] {
-  opacity: 1;
-  transform: translateY(-1px);
-}
-
-.locale-dot--zh {
-  background: #d96f72;
-}
-
-.locale-dot--en {
-  background: #9b8ae3;
-}
-
-.locale-dot--zh[aria-pressed="true"] {
-  box-shadow: 0 0 0 5px rgba(217, 111, 114, 0.2);
-}
-
-.locale-dot--en[aria-pressed="true"] {
-  box-shadow: 0 0 0 5px rgba(155, 138, 227, 0.22);
+.app-shell__header a,
+.app-shell__header button {
+  --wails-draggable: no-drag;
 }
 
 .tool-icon-button {
@@ -426,6 +433,124 @@ a {
   transition: none;
 }
 
+.floating-tool-dock {
+  position: fixed;
+  top: 50%;
+  right: 22px;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(-50%);
+  --wails-draggable: no-drag;
+}
+
+.floating-tool-dock__toggle {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 0.88;
+  overflow: hidden;
+  backdrop-filter: blur(10px) saturate(1.04);
+  transition:
+    background-color 260ms ease,
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+:root[data-theme="dark"] .floating-tool-dock__toggle {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.floating-tool-dock__toggle:hover {
+  opacity: 1;
+}
+
+.floating-tool-dock__icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(98%) sepia(4%) saturate(734%) hue-rotate(180deg) brightness(102%) contrast(97%);
+  transition:
+    opacity 320ms ease,
+    transform 320ms ease;
+}
+
+:root[data-theme="dark"] .floating-tool-dock__icon {
+  filter: none;
+}
+
+.floating-tool-dock__icon--expand {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.floating-tool-dock__icon--collapse {
+  opacity: 0;
+  transform: scale(0.68) rotate(-90deg);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__icon--expand {
+  opacity: 0;
+  transform: scale(0.68) rotate(90deg);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__icon--collapse {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.floating-tool-dock__items {
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.floating-tool-dock__item {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateX(16px) scale(0.88);
+  backdrop-filter: blur(10px) saturate(1.04);
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+:root[data-theme="dark"] .floating-tool-dock__item {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__items {
+  pointer-events: auto;
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item {
+  opacity: 0.88;
+  transform: translateX(0) scale(1);
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item:nth-child(1) {
+  transition-delay: 20ms;
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+.floating-tool-dock--expanded .floating-tool-dock__item:nth-child(3) {
+  transition-delay: 100ms;
+}
+
 .app-shell__footer {
   position: relative;
   z-index: 1;
@@ -457,6 +582,10 @@ a {
     padding: 0 18px;
   }
 
+  .app-shell__left {
+    gap: 14px;
+  }
+
   .app-shell__brand {
     flex: 0 0 auto;
     gap: 0;
@@ -471,7 +600,7 @@ a {
   .app-shell__nav {
     opacity: 0;
     pointer-events: none;
-    transform: translate(calc(-50% + 28px), 0) scale(0.96);
+    transform: translateX(-12px) scale(0.96);
   }
 
   .app-shell__nav a {

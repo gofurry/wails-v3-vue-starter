@@ -6,6 +6,7 @@ import { router } from "../router";
 import { pinia } from "../stores";
 import { useAppStore } from "../stores/app";
 import "../styles/index.less";
+import { initialiseWindowRuntime } from "./window";
 
 export function bootstrap() {
   const app = createApp(App);
@@ -18,4 +19,5 @@ export function bootstrap() {
   appStore.hydrate();
 
   app.mount("#app");
+  initialiseWindowRuntime();
 }

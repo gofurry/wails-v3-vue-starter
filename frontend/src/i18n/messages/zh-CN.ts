@@ -11,7 +11,13 @@ export default {
   actions: {
     clear: "清除",
     save: "保存",
+    toggleLanguage: "切换语言",
     toggleTheme: "切换主题",
+  },
+  window: {
+    close: "关闭窗口",
+    minimise: "最小化窗口",
+    maximise: "最大化窗口",
   },
   home: {
     title: "应用起始页",

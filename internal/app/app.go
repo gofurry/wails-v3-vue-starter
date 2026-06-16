@@ -3,7 +3,6 @@ package app
 import (
 	"embed"
 	"log/slog"
-	"time"
 
 	"starter/internal/config"
 	"starter/internal/services"
@@ -18,12 +17,8 @@ const (
 	// Starter window size. Use logical pixels; Wails handles DPI scaling.
 	windowWidth     = 1180
 	windowHeight    = 760
-	windowMinWidth  = 960
+	windowMinWidth  = 480
 	windowMinHeight = 620
-
-	// Server mode is used only when building with the "server" build tag.
-	serverHost = "localhost"
-	serverPort = 8080
 )
 
 func Run(assets embed.FS) error {
@@ -52,7 +47,7 @@ func applicationOptions(assets embed.FS) application.Options {
 		Assets: application.AssetOptions{
 			Handler:        application.AssetFileServerFS(assets),
 			Middleware:     nil,
-			DisableLogging: false,
+			DisableLogging: true,
 		},
 
 		// Flags are available to frontend runtime consumers. Keep only stable starter metadata here.
@@ -69,9 +64,6 @@ func applicationOptions(assets embed.FS) application.Options {
 		Mac:     macApplicationOptions(),
 		Windows: windowsApplicationOptions(),
 		Linux:   linuxApplicationOptions(),
-
-		// Server mode options apply when building/running with the "server" build tag.
-		Server: serverOptions(),
 
 		// Keep the default OS signal handling. Set true only if the app owns signal handling itself.
 		DisableDefaultSignalHandler: false,
@@ -143,12 +135,12 @@ func windowOptions() application.WebviewWindowOptions {
 		// Appearance.
 		BackgroundType:   application.BackgroundTypeSolid,
 		BackgroundColour: application.NewRGB(246, 247, 244),
-		Frameless:        false,
+		Frameless:        true,
 		DisableResize:    false,
 
 		// WebView behavior.
 		Zoom:                       1.0,
-		ZoomControlEnabled:         true,
+		ZoomControlEnabled:         false,
 		EnableFileDrop:             false,
 		DevToolsEnabled:            true,
 		OpenInspectorOnStartup:     false,
@@ -243,17 +235,5 @@ func linuxApplicationOptions() application.LinuxOptions {
 		ProgramName: "wails-vue-starter",
 		// Common desktop-app behavior: quit when the final window closes.
 		DisableQuitOnLastWindowClosed: false,
-	}
-}
-
-func serverOptions() application.ServerOptions {
-	return application.ServerOptions{
-		Host:            serverHost,
-		Port:            serverPort,
-		ReadTimeout:     30 * time.Second,
-		WriteTimeout:    30 * time.Second,
-		IdleTimeout:     120 * time.Second,
-		ShutdownTimeout: 30 * time.Second,
-		TLS:             nil,
 	}
 }

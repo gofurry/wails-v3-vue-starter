@@ -11,7 +11,13 @@ export default {
   actions: {
     clear: "Clear",
     save: "Save",
+    toggleLanguage: "Toggle language",
     toggleTheme: "Toggle theme",
+  },
+  window: {
+    close: "Close window",
+    minimise: "Minimise window",
+    maximise: "Maximise window",
   },
   home: {
     title: "Application Start",
